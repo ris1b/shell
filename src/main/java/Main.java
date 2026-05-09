@@ -8,6 +8,9 @@ public class Main {
 
         while (scanner.hasNextLine()) {
             String command = scanner.nextLine();
+            if(command.equalsIgnoreCase("exit")) {
+                break;
+            }
             System.out.println(command + ": " + "command not found");
             System.out.print("$ ");
         }
