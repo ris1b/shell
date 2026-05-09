@@ -46,6 +46,11 @@ public class Main {
     private static void typeBuiltInCommand(String typeCommand) {
         Command cmd = Command.from(typeCommand);
         if(cmd == Command.UNKNOWN) {
+            String path = System.getenv("PATH");
+            if(path.contains(typeCommand.toString().toLowerCase()) || path.contains(typeCommand.toString())) {
+                System.out.println(typeCommand + " is " + path);
+                return;
+            }
             handleUnknownCommand(typeCommand);
         } else {
             System.out.println(cmd.toString().toLowerCase() + " is a shell builtin");
