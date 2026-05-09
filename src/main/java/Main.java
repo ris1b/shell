@@ -53,7 +53,7 @@ public class Main {
             for(String dir : dirs) {
                 File file = new File(dir, typeCommand);
                 if(file.exists()) {
-                    System.out.println(typeCommand + " is " + path);
+                    System.out.println(typeCommand + " is " + dir + "/" + typeCommand);
                     return;
                 }
             }
