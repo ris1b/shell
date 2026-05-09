@@ -5,7 +5,7 @@ import java.util.Scanner;
 public class Main {
 
     enum Command {
-        EXIT, ECHO, TYPE, UNKNOWN;
+        EXIT, ECHO, TYPE, PWD, UNKNOWN;
 
         static Command from(String command) {
             try {
@@ -37,8 +37,13 @@ public class Main {
             case EXIT -> System.exit(0);
             case ECHO -> printEcho(parts);
             case TYPE -> typeBuiltInCommand(parts[1]);
+            case PWD -> printWorkingDirectory();
             case UNKNOWN -> handleUnknownCommand(parts, line);
         }
+    }
+
+    private static void printWorkingDirectory() {
+        System.out.println(System.getProperty("user.dir"));
     }
 
     private static void handleUnknownCommand(String[] parts, String line) throws IOException, InterruptedException {
