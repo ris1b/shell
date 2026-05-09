@@ -49,6 +49,11 @@ public class Main {
     }
 
     private static void changeDirectory(String[] parts, String line) {
+        if(line.contains("~")) {
+            String userHome = System.getProperty("user.home");
+            currentDir = currentDir.resolve(userHome).normalize();
+            return;
+        }
         parts = line.split("\\s+", 2);
         if (parts.length <= 1) {
             System.out.println("cd: No such file or directory");
