@@ -5,7 +5,11 @@ public class Main {
         System.out.print("$ ");
 
         Scanner scanner = new Scanner(System.in);
-        String command = scanner.nextLine();
-        System.out.println(command + ": " + "command not found");
+
+        while (scanner.hasNextLine()) {
+            String command = scanner.nextLine();
+            System.out.println(command + ": " + "command not found");
+            System.out.print("$ ");
+        }
     }
 }
