@@ -49,33 +49,22 @@ public class Main {
     }
 
     private static void changeDirectory(String[] parts, String line) {
-//        if(parts.length <= 1 || !parts[1].startsWith("/")) {
-//            System.out.println("missing operand");
-//        }
-        // find the path exists?
-        StringBuilder path = new StringBuilder();
-        for(int i=1; i<parts.length; i++) {
-            path.append(parts[i]);
+        parts = line.split("\\s+", 2);
+        if (parts.length <= 1) {
+            System.out.println("cd: No such file or directory");
         }
-        File file = new File(path.toString());
+        String path = parts[1];
+        File file = new File(path);
         if (file.isDirectory()) {
-            currentDir = currentDir.resolve(path.toString()).normalize();
+            currentDir = currentDir.resolve(path).normalize();
             return;
         }
 
         System.out.println("cd: " + path + ": No such file or directory");
-
-//        if (file != null) {
-//            Path newPath = currentDir.resolve(path.toString()).normalize();
-//            currentDir = newPath;
-//        } else {
-//            System.out.println(line + ": No such file or directory");
-//        }
     }
 
     private static void printWorkingDirectory() {
         System.out.println(currentDir);
-//        currentDir = currentDir.resolve(newPath).normalize();
     }
 
     private static void handleUnknownCommand(String[] parts, String line) throws IOException, InterruptedException {
