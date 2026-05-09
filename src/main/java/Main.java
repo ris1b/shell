@@ -1,3 +1,4 @@
+import java.io.File;
 import java.util.Scanner;
 
 public class Main {
@@ -47,10 +48,19 @@ public class Main {
         Command cmd = Command.from(typeCommand);
         if(cmd == Command.UNKNOWN) {
             String path = System.getenv("PATH");
-            if(path.contains(typeCommand.toString().toLowerCase()) || path.contains(typeCommand.toString())) {
-                System.out.println(typeCommand + " is " + path);
-                return;
+            String[] dirs = path.split(":");
+
+            for(String dir : dirs) {
+                File file = new File(dir, typeCommand);
+                if(file.exists()) {
+                    System.out.println(typeCommand + " is " + path);
+                    return;
+                }
             }
+//            if(path.contains(typeCommand.toString().toLowerCase()) || path.contains(typeCommand.toString())) {
+//                System.out.println(typeCommand + " is " + path);
+//                return;
+//            }
             handleUnknownCommand(typeCommand);
         } else {
             System.out.println(cmd.toString().toLowerCase() + " is a shell builtin");
