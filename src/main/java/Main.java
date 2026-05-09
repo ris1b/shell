@@ -47,6 +47,7 @@ public class Main {
         String parts[] = typeCommand.split("\\s+", 2);
         if(parts.length < 2) {
             System.out.println(typeCommand + ": not found");
+            return;
         }
         for (String dir : dirs) {
             File file = new File(dir, parts[0]);
