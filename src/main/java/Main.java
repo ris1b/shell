@@ -44,7 +44,7 @@ public class Main {
     private static void handleUnknownCommand(String typeCommand) throws IOException, InterruptedException {
         String path = System.getenv("PATH");
         String[] dirs = path.split(":");
-        String parts[] = typeCommand.split("\\s+", 2);
+        String parts[] = typeCommand.split("\\s+");
         if(parts.length < 2) {
             System.out.println(typeCommand + ": not found");
             return;
