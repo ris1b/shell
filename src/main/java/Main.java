@@ -52,7 +52,7 @@ public class Main {
 
             for(String dir : dirs) {
                 File file = new File(dir, typeCommand);
-                if(file.exists()) {
+                if(file.canExecute()) {
                     System.out.println(typeCommand + " is " + dir + "/" + typeCommand);
                     return;
                 }
