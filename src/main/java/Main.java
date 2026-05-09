@@ -54,7 +54,8 @@ public class Main {
             System.out.println("cd: No such file or directory");
         }
         String path = parts[1];
-        File file = new File(path);
+//        File file = new File(path);
+        File file = currentDir.resolve(path).normalize().toFile();
         if (file.isDirectory()) {
             currentDir = currentDir.resolve(path).normalize();
             return;
