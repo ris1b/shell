@@ -49,7 +49,7 @@ public class Main {
             System.out.println(typeCommand + ": not found");
         }
         for (String dir : dirs) {
-            File file = new File(dir, typeCommand);
+            File file = new File(dir, parts[0]);
             if (file.canExecute()) {
 
                 Process process = Runtime.getRuntime().exec(typeCommand.split(" "));
