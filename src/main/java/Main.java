@@ -51,7 +51,8 @@ public class Main {
     private static void changeDirectory(String[] parts, String line) {
         if(line.contains("~")) {
             String userHome = System.getProperty("user.home");
-            currentDir = currentDir.resolve(userHome).normalize();
+//            Paths.get("").toAbsolutePath()
+            currentDir = Paths.get(userHome).toAbsolutePath();//currentDir.resolve(userHome).normalize();
             return;
         }
         parts = line.split("\\s+", 2);
