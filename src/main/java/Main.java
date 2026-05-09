@@ -17,12 +17,12 @@ public class Main {
     }
 
     public static void main(String[] args) throws Exception {
-        System.out.print("$ ");
         Scanner scanner = new Scanner(System.in);
+        System.out.print("$ ");
 
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
-            String parts[] = line.split("\\s+", 2);
+            String[] parts = line.split("\\s+");
 
             Command cmd = Command.from(parts[0]);
             handleCommand(cmd, parts, line);
@@ -37,67 +37,50 @@ public class Main {
             case EXIT -> System.exit(0);
             case ECHO -> printEcho(parts);
             case TYPE -> typeBuiltInCommand(parts[1]);
-            case UNKNOWN -> handleUnknownCommand(line);
+            case UNKNOWN -> handleUnknownCommand(parts, line);
         }
     }
 
-    private static void handleUnknownCommand(String typeCommand) throws IOException, InterruptedException {
-        String path = System.getenv("PATH");
-        String[] dirs = path.split(":");
-        String parts[] = typeCommand.split("\\s+");
-        if(parts.length < 2) {
-            System.out.println(typeCommand + ": not found");
-            return;
+    private static File findInPath(String command) {
+        String pathEnv = System.getenv("PATH");
+        if (pathEnv == null) return null;
+        for (String dir : pathEnv.split(File.pathSeparator)) {
+            File file = new File(dir, command);
+            if (file.isFile() && file.canExecute()) return file;
         }
-        for (String dir : dirs) {
-            File file = new File(dir, parts[0]);
-            if (file.canExecute()) {
-
-//                Process process = Runtime.getRuntime().exec(typeCommand.split(" "));
-//                process.getInputStream().transferTo(System.out);
-
-                ProcessBuilder pb = new ProcessBuilder(parts);
-                pb.inheritIO();
-                Process process = pb.start();
-                process.waitFor();
-
-                return;
-            }
-        }
-
-        System.out.println(typeCommand + ": not found");
+        return null;
     }
 
-    private static void typeBuiltInCommand(String typeCommand) throws IOException, InterruptedException {
+    private static void handleUnknownCommand(String[] parts, String line) throws IOException, InterruptedException {
+        File file = findInPath(parts[0]);
+        if (file != null) {
+            ProcessBuilder pb = new ProcessBuilder(parts);
+            pb.inheritIO();
+            pb.start().waitFor();
+        } else {
+            System.out.println(line + ": not found");
+        }
+    }
+
+    private static void typeBuiltInCommand(String typeCommand) {
         Command cmd = Command.from(typeCommand);
         if (cmd == Command.UNKNOWN) {
-            String path = System.getenv("PATH");
-            String[] dirs = path.split(":");
-
-            for (String dir : dirs) {
-                File file = new File(dir, typeCommand);
-                if (file.canExecute()) {
-                    System.out.println(typeCommand + " is " + file.getAbsolutePath());
-                    return;
-                }
+            File file = findInPath(typeCommand);
+            if (file != null) {
+                System.out.println(typeCommand + " is " + file.getAbsolutePath());
+            } else {
+                System.out.println(typeCommand + ": not found");
             }
-//            handleUnknownCommand(typeCommand);
-            System.out.println(typeCommand + ": not found");
         } else {
-            System.out.println(cmd.toString().toLowerCase() + " is a shell builtin");
+            System.out.println(typeCommand + " is a shell builtin");
         }
     }
 
     private static void printEcho(String[] parts) {
-        for (int i=1; i<parts.length; i++) {
-            System.out.print(parts[i] + " ");
+        for (int i = 1; i < parts.length; i++) {
+            System.out.print(parts[i]);
+            if (i < parts.length - 1) System.out.print(" ");
         }
         System.out.println();
-//
-//        if (parts.length < 2) {
-//            System.out.println();
-//            return;
-//        }
-//        System.out.println(parts[1].trim());
     }
 }
