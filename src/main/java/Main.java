@@ -6,7 +6,7 @@ public class Main {
     enum Command {
         EXIT, ECHO, TYPE, UNKNOWN;
 
-        static Command from (String command) {
+        static Command from(String command) {
             try {
                 return Command.valueOf(command.toUpperCase());
             } catch (IllegalArgumentException e) {
@@ -17,7 +17,6 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         System.out.print("$ ");
-
         Scanner scanner = new Scanner(System.in);
 
         while (scanner.hasNextLine()) {
@@ -29,6 +28,7 @@ public class Main {
 
             System.out.print("$ ");
         }
+        scanner.close();
     }
 
     private static void handleCommand(Command cmd, String[] parts, String line) {
@@ -46,29 +46,25 @@ public class Main {
 
     private static void typeBuiltInCommand(String typeCommand) {
         Command cmd = Command.from(typeCommand);
-        if(cmd == Command.UNKNOWN) {
+        if (cmd == Command.UNKNOWN) {
             String path = System.getenv("PATH");
             String[] dirs = path.split(":");
 
-            for(String dir : dirs) {
+            for (String dir : dirs) {
                 File file = new File(dir, typeCommand);
-                if(file.canExecute()) {
+                if (file.canExecute()) {
                     System.out.println(typeCommand + " is " + file.getAbsolutePath());
                     return;
                 }
             }
-//            if(path.contains(typeCommand.toString().toLowerCase()) || path.contains(typeCommand.toString())) {
-//                System.out.println(typeCommand + " is " + path);
-//                return;
-//            }
             handleUnknownCommand(typeCommand);
         } else {
             System.out.println(cmd.toString().toLowerCase() + " is a shell builtin");
         }
     }
 
-    private static void printEcho(String[] parts){
-        if(parts.length < 2 ) {
+    private static void printEcho(String[] parts) {
+        if (parts.length < 2) {
             System.out.println();
             return;
         }
