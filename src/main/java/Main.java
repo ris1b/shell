@@ -53,7 +53,7 @@ public class Main {
             for(String dir : dirs) {
                 File file = new File(dir, typeCommand);
                 if(file.canExecute()) {
-                    System.out.println(typeCommand + " is " + dir + "/" + typeCommand);
+                    System.out.println(typeCommand + " is " + file.getAbsolutePath());
                     return;
                 }
             }
