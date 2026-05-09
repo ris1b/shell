@@ -51,10 +51,14 @@ public class Main {
         for (String dir : dirs) {
             File file = new File(dir, typeCommand);
             if (file.canExecute()) {
-                ProcessBuilder pb = new ProcessBuilder(parts[0], parts[1]);
-                pb.inheritIO();
-                pb.start().waitFor();
-                System.out.println(typeCommand + " is " + file.getAbsolutePath());
+
+                Process process = Runtime.getRuntime().exec(typeCommand.split(" "));
+                process.getInputStream().transferTo(System.out);
+
+//                ProcessBuilder pb = new ProcessBuilder(parts[0], parts[1]);
+//                pb.inheritIO();
+//                pb.start().waitFor();
+//                System.out.println(typeCommand + " is " + file.getAbsolutePath());
                 return;
             }
         }
