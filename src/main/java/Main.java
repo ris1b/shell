@@ -41,16 +41,6 @@ public class Main {
         }
     }
 
-    private static File findInPath(String command) {
-        String pathEnv = System.getenv("PATH");
-        if (pathEnv == null) return null;
-        for (String dir : pathEnv.split(File.pathSeparator)) {
-            File file = new File(dir, command);
-            if (file.isFile() && file.canExecute()) return file;
-        }
-        return null;
-    }
-
     private static void handleUnknownCommand(String[] parts, String line) throws IOException, InterruptedException {
         File file = findInPath(parts[0]);
         if (file != null) {
@@ -82,5 +72,15 @@ public class Main {
             if (i < parts.length - 1) System.out.print(" ");
         }
         System.out.println();
+    }
+
+    private static File findInPath(String command) {
+        String pathEnv = System.getenv("PATH");
+        if (pathEnv == null) return null;
+        for (String dir : pathEnv.split(File.pathSeparator)) {
+            File file = new File(dir, command);
+            if (file.isFile() && file.canExecute()) return file;
+        }
+        return null;
     }
 }
