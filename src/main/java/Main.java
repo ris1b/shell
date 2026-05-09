@@ -4,7 +4,7 @@ import java.util.Scanner;
 public class Main {
 
     enum Command {
-        EXIT, ECHO, UNKNOWN;
+        EXIT, ECHO, TYPE, UNKNOWN;
 
         static Command from (String command) {
             try {
@@ -30,13 +30,18 @@ public class Main {
             switch (cmd) {
                 case EXIT -> System.exit(0);
                 case ECHO -> printEcho(parts);
+                case TYPE -> typeBuiltInCommand(parts);
                 case UNKNOWN -> System.out.println(line + ": " + "command not found");
             }
             System.out.print("$ ");
         }
     }
 
-    public static void printEcho(String[] parts){
+    private static void typeBuiltInCommand(String[] parts) {
+        System.out.println(parts[1] + " is a shell builtin");
+    }
+
+    private static void printEcho(String[] parts){
         if(parts.length < 2 ) {
             System.out.println();
             return;
