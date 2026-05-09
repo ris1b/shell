@@ -53,13 +53,14 @@ public class Main {
             File file = new File(dir, parts[0]);
             if (file.canExecute()) {
 
-                Process process = Runtime.getRuntime().exec(typeCommand.split(" "));
-                process.getInputStream().transferTo(System.out);
+//                Process process = Runtime.getRuntime().exec(typeCommand.split(" "));
+//                process.getInputStream().transferTo(System.out);
 
-//                ProcessBuilder pb = new ProcessBuilder(parts[0], parts[1]);
-//                pb.inheritIO();
-//                pb.start().waitFor();
-//                System.out.println(typeCommand + " is " + file.getAbsolutePath());
+                ProcessBuilder pb = new ProcessBuilder(parts);
+                pb.inheritIO();
+                Process process = pb.start();
+                process.waitFor();
+
                 return;
             }
         }
@@ -88,10 +89,15 @@ public class Main {
     }
 
     private static void printEcho(String[] parts) {
-        if (parts.length < 2) {
-            System.out.println();
-            return;
+        for (int i=1; i<parts.length; i++) {
+            System.out.print(parts[i] + " ");
         }
-        System.out.println(parts[1].trim());
+        System.out.println();
+//
+//        if (parts.length < 2) {
+//            System.out.println();
+//            return;
+//        }
+//        System.out.println(parts[1].trim());
     }
 }
