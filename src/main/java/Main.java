@@ -63,7 +63,7 @@ public class Main {
             return;
         }
 
-        System.out.println("cd:" + path + ": No such file or directory");
+        System.out.println("cd: " + path + ": No such file or directory");
 
 //        if (file != null) {
 //            Path newPath = currentDir.resolve(path.toString()).normalize();
