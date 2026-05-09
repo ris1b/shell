@@ -49,21 +49,28 @@ public class Main {
     }
 
     private static void changeDirectory(String[] parts, String line) {
-        if(parts.length <= 1 || !parts[1].startsWith("/")) {
-            System.out.println("missing operand");
-        }
+//        if(parts.length <= 1 || !parts[1].startsWith("/")) {
+//            System.out.println("missing operand");
+//        }
         // find the path exists?
         StringBuilder path = new StringBuilder();
         for(int i=1; i<parts.length; i++) {
             path.append(parts[i]);
         }
-        File file = findInPath(path.toString());
-        if (file != null) {
-            Path newPath = currentDir.resolve(path.toString()).normalize();
-            currentDir = newPath;
-        } else {
-            System.out.println(line + ": No such file or directory");
+        File file = new File(path.toString());
+        if (file.isDirectory()) {
+            currentDir = currentDir.resolve(path.toString()).normalize();
+            return;
         }
+
+        System.out.println(line + ": No such file or directory");
+
+//        if (file != null) {
+//            Path newPath = currentDir.resolve(path.toString()).normalize();
+//            currentDir = newPath;
+//        } else {
+//            System.out.println(line + ": No such file or directory");
+//        }
     }
 
     private static void printWorkingDirectory() {
@@ -109,7 +116,9 @@ public class Main {
         if (pathEnv == null) return null;
         for (String dir : pathEnv.split(File.pathSeparator)) {
             File file = new File(dir, command);
-            if (file.isFile() && file.canExecute()) return file;
+            if (file.isFile() && file.canExecute()) {
+                return file;
+            }
         }
         return null;
     }
