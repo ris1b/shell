@@ -1,4 +1,5 @@
 import java.io.File;
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
@@ -31,7 +32,7 @@ public class Main {
         scanner.close();
     }
 
-    private static void handleCommand(Command cmd, String[] parts, String line) {
+    private static void handleCommand(Command cmd, String[] parts, String line) throws IOException, InterruptedException {
         switch (cmd) {
             case EXIT -> System.exit(0);
             case ECHO -> printEcho(parts);
@@ -40,11 +41,28 @@ public class Main {
         }
     }
 
-    private static void handleUnknownCommand(String line) {
-        System.out.println(line + ": not found");
+    private static void handleUnknownCommand(String typeCommand) throws IOException, InterruptedException {
+        String path = System.getenv("PATH");
+        String[] dirs = path.split(":");
+        String parts[] = typeCommand.split("\\s+", 2);
+        if(parts.length < 2) {
+            System.out.println(typeCommand + ": not found");
+        }
+        for (String dir : dirs) {
+            File file = new File(dir, typeCommand);
+            if (file.canExecute()) {
+                ProcessBuilder pb = new ProcessBuilder(parts[0], parts[1]);
+                pb.inheritIO();
+                pb.start().waitFor();
+                System.out.println(typeCommand + " is " + file.getAbsolutePath());
+                return;
+            }
+        }
+
+        System.out.println(typeCommand + ": not found");
     }
 
-    private static void typeBuiltInCommand(String typeCommand) {
+    private static void typeBuiltInCommand(String typeCommand) throws IOException, InterruptedException {
         Command cmd = Command.from(typeCommand);
         if (cmd == Command.UNKNOWN) {
             String path = System.getenv("PATH");
