@@ -1,3 +1,4 @@
+import java.util.Objects;
 import java.util.Scanner;
 
 public class Main {
@@ -23,19 +24,23 @@ public class Main {
 
             String line = scanner.nextLine();
 
-            String parts[] = line.split("\\s", 2);
+            String parts[] = line.split("\\s+", 2);
             Command cmd = Command.from(parts[0]);
 
             switch (cmd) {
                 case EXIT -> System.exit(0);
-                case ECHO -> System.out.println(parts[1]);
-                case UNKNOWN -> System.out.println(parts[0] + ": " + "command not found");
+                case ECHO -> printEcho(parts);
+                case UNKNOWN -> System.out.println(line + ": " + "command not found");
             }
             System.out.print("$ ");
-//            if(command.equalsIgnoreCase("exit")) {
-//                break;
-//            }
-//            System.out.println(command + ": " + "command not found");
         }
+    }
+
+    public static void printEcho(String[] parts){
+        if(parts.length < 2 ) {
+            System.out.println();
+            return;
+        }
+        System.out.println(parts[1].trim());
     }
 }
