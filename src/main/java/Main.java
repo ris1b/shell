@@ -34,7 +34,7 @@ public class Main {
         switch (cmd) {
             case EXIT -> System.exit(0);
             case ECHO -> printEcho(parts);
-            case TYPE -> typeBuiltInCommand(parts);
+            case TYPE -> typeBuiltInCommand(parts[1]);
             case UNKNOWN -> handleUnknownCommand(line);
         }
     }
@@ -43,10 +43,10 @@ public class Main {
         System.out.println(line + ": not found");
     }
 
-    private static void typeBuiltInCommand(String[] parts) {
-        Command cmd = Command.from(parts[1]);
+    private static void typeBuiltInCommand(String typeCommand) {
+        Command cmd = Command.from(typeCommand);
         if(cmd == Command.UNKNOWN) {
-            handleUnknownCommand(parts[1]);
+            handleUnknownCommand(typeCommand);
         } else {
             System.out.println(cmd.toString().toLowerCase() + " is a shell builtin");
         }
