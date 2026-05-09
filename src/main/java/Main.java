@@ -1,11 +1,13 @@
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Scanner;
 
 public class Main {
 
     enum Command {
-        EXIT, ECHO, TYPE, PWD, UNKNOWN;
+        EXIT, ECHO, TYPE, PWD, CD, UNKNOWN;
 
         static Command from(String command) {
             try {
@@ -15,6 +17,9 @@ public class Main {
             }
         }
     }
+
+    private static Path currentDir = Paths.get("").toAbsolutePath();
+
 
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
@@ -38,12 +43,32 @@ public class Main {
             case ECHO -> printEcho(parts);
             case TYPE -> typeBuiltInCommand(parts[1]);
             case PWD -> printWorkingDirectory();
+            case CD -> changeDirectory(parts, line);
             case UNKNOWN -> handleUnknownCommand(parts, line);
         }
     }
 
+    private static void changeDirectory(String[] parts, String line) {
+        if(parts.length <= 1 || !parts[1].startsWith("/")) {
+            System.out.println("missing operand");
+        }
+        // find the path exists?
+        StringBuilder path = new StringBuilder();
+        for(int i=1; i<parts.length; i++) {
+            path.append(parts[i]);
+        }
+        File file = findInPath(path.toString());
+        if (file != null) {
+            Path newPath = currentDir.resolve(path.toString()).normalize();
+            currentDir = newPath;
+        } else {
+            System.out.println(line + ": No such file or directory");
+        }
+    }
+
     private static void printWorkingDirectory() {
-        System.out.println(System.getProperty("user.dir"));
+        System.out.println(currentDir);
+//        currentDir = currentDir.resolve(newPath).normalize();
     }
 
     private static void handleUnknownCommand(String[] parts, String line) throws IOException, InterruptedException {
