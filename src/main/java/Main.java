@@ -40,7 +40,7 @@ public class Main {
     }
 
     private static void handleUnknownCommand(String line, String message) {
-        System.out.println(line + ": " + "command not found");
+        System.out.println(line + ": " + "not found");
     }
 
     private static void typeBuiltInCommand(String[] parts) {
