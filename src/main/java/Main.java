@@ -79,7 +79,8 @@ public class Main {
                     return;
                 }
             }
-            handleUnknownCommand(typeCommand);
+//            handleUnknownCommand(typeCommand);
+            System.out.println(typeCommand + ": not found");
         } else {
             System.out.println(cmd.toString().toLowerCase() + " is a shell builtin");
         }
