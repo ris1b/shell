@@ -35,18 +35,18 @@ public class Main {
             case EXIT -> System.exit(0);
             case ECHO -> printEcho(parts);
             case TYPE -> typeBuiltInCommand(parts);
-            case UNKNOWN -> handleUnknownCommand(line, "command not found");
+            case UNKNOWN -> handleUnknownCommand(line);
         }
     }
 
-    private static void handleUnknownCommand(String line, String message) {
-        System.out.println(line + ": " + "not found");
+    private static void handleUnknownCommand(String line) {
+        System.out.println(line + ": not found");
     }
 
     private static void typeBuiltInCommand(String[] parts) {
         Command cmd = Command.from(parts[1]);
         if(cmd == Command.UNKNOWN) {
-            handleUnknownCommand(parts[1], "not found");
+            handleUnknownCommand(parts[1]);
         } else {
             System.out.println(cmd.toString().toLowerCase() + " is a shell builtin");
         }
