@@ -57,6 +57,9 @@ public class Main {
         LineReader lineReader = LineReaderBuilder.builder()
                 .terminal(terminal)
                 .completer(completer)
+                .option(LineReader.Option.AUTO_LIST, false)        // don't auto list on first tab
+                .option(LineReader.Option.AUTO_MENU, false)        // don't show menu on first tab
+//                .option(LineReader.Option.SHOW_COMPLETION, false) // don't show inline
                 .build();
 
         while (true) {
