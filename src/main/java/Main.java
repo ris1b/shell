@@ -7,8 +7,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class Main {
@@ -43,27 +41,14 @@ public class Main {
                 String path = System.getenv("PATH");
                 String[] directories = path.split(File.pathSeparator);
                 for (String dir : directories) {
-                    List<String> matches = new ArrayList<>();
                     File[] files = new File(dir).listFiles();
                     if (files == null) continue;
                     for (File file : files) {
                         if (file.isFile() && file.canExecute() && file.getName().startsWith(word)
                         && !builtins.contains(file.getName())) {
-//                            candidates.add(new Candidate(file.getName()));
-                            matches.add(file.getName());
+                            candidates.add(new Candidate(file.getName()));
                         }
                     }
-                    // sort alphabetically
-                    Collections.sort(matches);
-
-                    // add to candidates
-                    for (String match : matches) {
-                        candidates.add(new Candidate(match));
-                    }
-                }
-                if (candidates.size() > 1) {
-                    reader.getTerminal().writer().print("\007");
-                    reader.getTerminal().writer().flush();
                 }
 
             }
@@ -72,9 +57,6 @@ public class Main {
         LineReader lineReader = LineReaderBuilder.builder()
                 .terminal(terminal)
                 .completer(completer)
-                .option(LineReader.Option.AUTO_LIST, false)
-                .option(LineReader.Option.AUTO_MENU, false)
-                .option(LineReader.Option.LIST_AMBIGUOUS, true)
                 .build();
 
         while (true) {
