@@ -1,8 +1,12 @@
+import org.jline.reader.*;
+import org.jline.terminal.Terminal;
+import org.jline.terminal.TerminalBuilder;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Scanner;
+import java.util.List;
 
 public class Main {
 
@@ -22,19 +26,36 @@ public class Main {
 
 
     public static void main(String[] args) throws Exception {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("$ ");
+        Terminal terminal = TerminalBuilder.builder().system(true).build();
+        Completer completer = new Completer() {
+            @Override
+            public void complete(LineReader reader, ParsedLine line, List<Candidate> candidates) {
+                String word = line.word();
+                List<String> builtins = List.of("echo", "exit", "cd", "pwd");
+                for (String builtin : builtins) {
+                    if (builtin.startsWith(word)) {
+                        candidates.add(new Candidate(builtin + " "));
+                    }
+                }
+            }
+        };
+        LineReader lineReader = LineReaderBuilder.builder()
+                .terminal(terminal)
+                .completer(completer)
+                .build();
 
-        while (scanner.hasNextLine()) {
-            String line = scanner.nextLine();
+        while (true) {
+            String line;
+            try {
+                line = lineReader.readLine("$ ");
+            } catch (Exception e) {
+                break;
+            }
             String[] parts = line.split("\\s+");
 
             Command cmd = Command.from(parts[0]);
             handleCommand(cmd, parts, line);
-
-            System.out.print("$ ");
         }
-        scanner.close();
     }
 
     private static void handleCommand(Command cmd, String[] parts, String line) throws IOException, InterruptedException {
@@ -51,7 +72,6 @@ public class Main {
     private static void changeDirectory(String[] parts, String line) {
         if(line.contains("~")) {
             String userHome = System.getenv("HOME");
-//            Paths.get("").toAbsolutePath()
             currentDir = Paths.get(userHome).toAbsolutePath();//currentDir.resolve(userHome).normalize();
             return;
         }
