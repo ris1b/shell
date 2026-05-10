@@ -61,6 +61,10 @@ public class Main {
                         candidates.add(new Candidate(match));
                     }
                 }
+                if (candidates.size() > 1) {
+                    reader.getTerminal().writer().print("\007");
+                    reader.getTerminal().writer().flush();
+                }
 
             }
         };
