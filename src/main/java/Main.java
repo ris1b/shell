@@ -146,7 +146,6 @@ public class Main {
         String pathEnv = System.getenv("PATH");
         if (pathEnv == null) return null;
         for (String dir : pathEnv.split(File.pathSeparator)) {
-            System.out.println("dir: " + dir);
             File file = new File(dir, command);
             if (file.isFile() && file.canExecute()) {
                 return file;
