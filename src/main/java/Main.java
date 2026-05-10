@@ -1,4 +1,5 @@
 import org.jline.reader.*;
+import org.jline.reader.impl.completer.StringsCompleter;
 import org.jline.terminal.Terminal;
 import org.jline.terminal.TerminalBuilder;
 
@@ -27,18 +28,19 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         Terminal terminal = TerminalBuilder.builder().system(true).build();
-        Completer completer = new Completer() {
-            @Override
-            public void complete(LineReader reader, ParsedLine line, List<Candidate> candidates) {
-                String word = line.word();
-                List<String> builtins = List.of("echo", "exit", "cd", "pwd");
-                for (String builtin : builtins) {
-                    if (builtin.startsWith(word)) {
-                        candidates.add(new Candidate(builtin + " "));
-                    }
-                }
-            }
-        };
+//        Completer completer = new Completer() {
+//            @Override
+//            public void complete(LineReader reader, ParsedLine line, List<Candidate> candidates) {
+//                String word = line.word();
+//                List<String> builtins = List.of("echo", "exit", "cd", "pwd");
+//                for (String builtin : builtins) {
+//                    if (builtin.startsWith(word)) {
+//                        candidates.add(new Candidate(builtin + " "));
+//                    }
+//                }
+//            }
+//        };
+        Completer completer = new StringsCompleter("echo", "exit", "type", "cd", "pwd");
         LineReader lineReader = LineReaderBuilder.builder()
                 .terminal(terminal)
                 .completer(completer)
