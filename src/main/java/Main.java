@@ -35,7 +35,7 @@ public class Main {
                 List<String> builtins = List.of("echo", "exit", "cd", "pwd");
                 for (String builtin : builtins) {
                     if (builtin.startsWith(word)) {
-                        candidates.add(new Candidate(builtin + " "));
+                        candidates.add(new Candidate(builtin));
                     }
                 }
                 String path = System.getenv("PATH");
