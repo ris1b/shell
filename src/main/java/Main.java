@@ -7,6 +7,8 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class Main {
@@ -41,13 +43,22 @@ public class Main {
                 String path = System.getenv("PATH");
                 String[] directories = path.split(File.pathSeparator);
                 for (String dir : directories) {
+                    List<String> matches = new ArrayList<>();
                     File[] files = new File(dir).listFiles();
                     if (files == null) continue;
                     for (File file : files) {
                         if (file.isFile() && file.canExecute() && file.getName().startsWith(word)
                         && !builtins.contains(file.getName())) {
-                            candidates.add(new Candidate(file.getName()));
+//                            candidates.add(new Candidate(file.getName()));
+                            matches.add(file.getName());
                         }
+                    }
+                    // sort alphabetically
+                    Collections.sort(matches);
+
+                    // add to candidates
+                    for (String match : matches) {
+                        candidates.add(new Candidate(match));
                     }
                 }
 
