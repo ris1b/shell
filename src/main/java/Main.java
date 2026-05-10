@@ -28,19 +28,32 @@ public class Main {
 
     public static void main(String[] args) throws Exception {
         Terminal terminal = TerminalBuilder.builder().system(true).build();
-//        Completer completer = new Completer() {
-//            @Override
-//            public void complete(LineReader reader, ParsedLine line, List<Candidate> candidates) {
-//                String word = line.word();
-//                List<String> builtins = List.of("echo", "exit", "cd", "pwd");
-//                for (String builtin : builtins) {
-//                    if (builtin.startsWith(word)) {
-//                        candidates.add(new Candidate(builtin + " "));
-//                    }
-//                }
-//            }
-//        };
-        Completer completer = new StringsCompleter("echo", "exit", "type", "cd", "pwd");
+        Completer completer = new Completer() {
+            @Override
+            public void complete(LineReader reader, ParsedLine line, List<Candidate> candidates) {
+                String word = line.word();
+                List<String> builtins = List.of("echo", "exit", "cd", "pwd");
+                for (String builtin : builtins) {
+                    if (builtin.startsWith(word)) {
+                        candidates.add(new Candidate(builtin + " "));
+                    }
+                }
+                String path = System.getenv("PATH");
+                String[] directories = path.split(File.pathSeparator);
+                for (String dir : directories) {
+                    File[] files = new File(dir).listFiles();
+                    if (files == null) continue;
+                    for (File file : files) {
+                        if (file.isFile() && file.canExecute() && file.getName().startsWith(word)
+                        && !builtins.contains(file.getName())) {
+                            candidates.add(new Candidate(file.getName()));
+                        }
+                    }
+                }
+
+            }
+        };
+//        Completer completer = new StringsCompleter("echo", "exit", "type", "cd", "pwd");
         LineReader lineReader = LineReaderBuilder.builder()
                 .terminal(terminal)
                 .completer(completer)
@@ -133,6 +146,7 @@ public class Main {
         String pathEnv = System.getenv("PATH");
         if (pathEnv == null) return null;
         for (String dir : pathEnv.split(File.pathSeparator)) {
+            System.out.println("dir: " + dir);
             File file = new File(dir, command);
             if (file.isFile() && file.canExecute()) {
                 return file;
